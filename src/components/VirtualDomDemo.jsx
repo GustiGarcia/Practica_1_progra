@@ -1,11 +1,25 @@
 import React, { useState } from 'react';
-import { Box, Typography, Button, Paper, Grid, Divider, Chip, Tooltip } from '@mui/material';
+import { Box, Typography, Button, Paper, Grid, Divider, Chip, Tooltip, TextField } from '@mui/material';
 import SpeedIcon from '@mui/icons-material/Speed';
 import AutorenewIcon from '@mui/icons-material/Autorenew';
 import UpdateIcon from '@mui/icons-material/Update';
 
 const VirtualDomDemo = () => {
-    const [count, setCount] = useState(0);
+    const [vDomCount, setVDomCount] = useState(0);
+    const [realDomCount, setRealDomCount] = useState(0);
+    const [vDomInput, setVDomInput] = useState("");
+    const [realDomInput, setRealDomInput] = useState("");
+    const [isFlashing, setIsFlashing] = useState(false);
+
+    const handleRealDomClick = () => {
+        setIsFlashing(true);
+        // Simulamos que al reconstruir todo el árbol (DOM Real),
+        // se pierde el estado no gestionado por React de forma nativa
+        // o que la operación es tan costosa que "limpia" la interacción actual.
+        setRealDomCount(prev => prev + 1);
+        setRealDomInput(""); // "Simulamos" pérdida de estado
+        setTimeout(() => setIsFlashing(false), 300);
+    };
 
     return (
         <Box sx={{ mt: 6, mb: 10 }}>
@@ -16,7 +30,6 @@ const VirtualDomDemo = () => {
             <Grid container spacing={4}>
                 {/* Real DOM Side */}
                 <Grid item xs={12} md={6}>
-
                     <Paper 
                         elevation={6} 
                         sx={{ 
@@ -24,7 +37,10 @@ const VirtualDomDemo = () => {
                             height: '100%', 
                             borderRadius: 4, 
                             border: '1px solid rgba(255, 0, 0, 0.2)',
-                            background: 'rgba(255, 0, 0, 0.05)'
+                            background: isFlashing ? 'rgba(255, 0, 0, 0.2)' : 'rgba(255, 0, 0, 0.05)',
+                            transition: 'background 0.3s ease',
+                            display: 'flex',
+                            flexDirection: 'column'
                         }}
                     >
                         <Box sx={{ display: 'flex', alignItems: 'center', mb: 2, gap: 1 }}>
@@ -33,18 +49,38 @@ const VirtualDomDemo = () => {
                                 DOM Real
                             </Typography>
                         </Box>
-                        <Typography variant="body1" paragraph>
-                            En el DOM tradicional, cada actualización obliga al navegador a:
+                        
+                        <Typography variant="body2" sx={{ mb: 2 }}>
+                            Escribe algo abajo y clickea el botón para ver qué pasa:
                         </Typography>
-                        <Box sx={{ ml: 2, mb: 2 }}>
-                            <Typography variant="body2">• Recalcular estilos (Recalculate Style)</Typography>
-                            <Typography variant="body2">• Generar el diseño (Layout/Reflow)</Typography>
-                            <Typography variant="body2">• Pintar los píxeles (Paint)</Typography>
+
+                        <TextField 
+                            fullWidth 
+                            label="Escribe aquí..." 
+                            variant="outlined" 
+                            size="small" 
+                            value={realDomInput}
+                            onChange={(e) => setRealDomInput(e.target.value)}
+                            sx={{ mb: 3 }}
+                        />
+
+                        <Box sx={{ mt: 'auto', textAlign: 'center', p: 3, bgcolor: 'rgba(0,0,0,0.2)', borderRadius: 4, border: '1px dashed' }}>
+                            <Typography variant="h2" sx={{ fontWeight: 900, mb: 1, color: isFlashing ? 'error.main' : 'inherit' }}>
+                                {realDomCount}
+                            </Typography>
+                            <Button 
+                                variant="contained" 
+                                color="error" 
+                                startIcon={<AutorenewIcon />}
+                                onClick={handleRealDomClick}
+                                sx={{ borderRadius: 10, px: 4 }}
+                            >
+                                Re-renderizar Todo
+                            </Button>
+                            <Box sx={{ mt: 2 }}>
+                                <Chip label="Se pierde el estado del input" color="error" variant="outlined" size="small" />
+                            </Box>
                         </Box>
-                        <Divider sx={{ my: 2 }} />
-                        <Typography variant="caption" sx={{ fontStyle: 'italic', color: 'text.secondary' }}>
-                            Nota: Actualizar el DOM real es costoso porque es un "árbol" pesado que el navegador debe procesar por completo.
-                        </Typography>
                     </Paper>
                 </Grid>
 
@@ -68,30 +104,36 @@ const VirtualDomDemo = () => {
                                 Virtual DOM (React)
                             </Typography>
                         </Box>
-                        <Typography variant="body1" paragraph>
-                            React usa una copia ligera (Virtual DOM) para:
+
+                        <Typography variant="body2" sx={{ mb: 2 }}>
+                            Escribe aquí también y clickea el botón:
                         </Typography>
-                        <Box sx={{ ml: 2, mb: 3 }}>
-                            <Typography variant="body2">• Detectar cambios (Diffing)</Typography>
-                            <Typography variant="body2">• Batching (Agrupar actualizaciones)</Typography>
-                            <Typography variant="body2">• Actualización mínima (Reconciliation)</Typography>
-                        </Box>
+
+                        <TextField 
+                            fullWidth 
+                            label="Persistencia de estado" 
+                            variant="outlined" 
+                            size="small" 
+                            value={vDomInput}
+                            onChange={(e) => setVDomInput(e.target.value)}
+                            sx={{ mb: 3 }}
+                        />
 
                         <Box sx={{ mt: 'auto', textAlign: 'center', p: 3, bgcolor: 'background.paper', borderRadius: 4, border: '1px dashed' }}>
-                            <Typography variant="h2" sx={{ fontWeight: 900, mb: 1 }}>{count}</Typography>
-                            <Tooltip title="Esto usa useState de React" arrow>
+                            <Typography variant="h2" sx={{ fontWeight: 900, mb: 1 }}>{vDomCount}</Typography>
+                            <Tooltip title="Esto usa Diffing de React" arrow>
                                 <Button 
                                     variant="contained" 
                                     color="success" 
-                                    startIcon={<AutorenewIcon />}
-                                    onClick={() => setCount(count + 1)}
+                                    startIcon={<SpeedIcon />}
+                                    onClick={() => setVDomCount(vDomCount + 1)}
                                     sx={{ borderRadius: 10, px: 4 }}
                                 >
-                                    Interactuar
+                                    Actualizar Nodo
                                 </Button>
                             </Tooltip>
                             <Box sx={{ mt: 2 }}>
-                                <Chip label="React solo actualiza el número" color="primary" variant="outlined" size="small" />
+                                <Chip label="El input NO se borra" color="success" variant="outlined" size="small" />
                             </Box>
                         </Box>
                     </Paper>
@@ -100,8 +142,8 @@ const VirtualDomDemo = () => {
 
             <Box sx={{ mt: 4, textAlign: 'center' }}>
                 <Typography variant="body2" color="text.secondary">
-                    💡 <strong>Tip para el Profe:</strong> Cuando apretás el botón, React compara las versiones del 
-                    Virtual DOM y decide que el único cambio es el nodo del número, evitando tocar el resto de la página.
+                    💡 <strong>Conclusión:</strong> En el DOM Real (izquierda), simulamos que una actualización pesada borra el progreso. 
+                    El Virtual DOM (derecha) preserva todo el estado de la UI y solo actualiza el número de forma quirúrgica.
                 </Typography>
             </Box>
         </Box>
@@ -109,3 +151,4 @@ const VirtualDomDemo = () => {
 };
 
 export default VirtualDomDemo;
+
