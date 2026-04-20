@@ -1,17 +1,21 @@
-import button from '@mui/material/Button';
+import React from 'react';
+import { Button, Typography, Box } from '@mui/material';
 
 function Saludo() {
-
     const manejarClick = () => {
-        console.log("Hola");
-    }
+        console.log("¡Hola desde Material UI!");
+    };
 
     return (
-        <>
-            <h2>Estoy aprendiendo React 😎</h2>
-            <button variant="contained" onClick={manejarClick}>Click</button>
-        </>
-    )
+        <Box sx={{ mt: 4, mb: 4 }}>
+            <Typography variant="h4" gutterBottom>
+                Estoy aprendiendo React 😎
+            </Typography>
+            <Button variant="contained" size="large" onClick={manejarClick} sx={{ borderRadius: 2 }}>
+                Saludar en consola
+            </Button>
+        </Box>
+    );
 }
 
-export default Saludo
+export default Saludo;

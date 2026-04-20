@@ -1,15 +1,21 @@
 import React from 'react';
+import { AppBar, Toolbar, Typography, Button, Box } from '@mui/material';
 
 const NavbarGus = () => {
     return (
-        <nav style={{ padding: '10px', backgroundColor: '#f4f4f4', borderBottom: '1px solid #ddd' }}>
-            <ul style={{ listStyle: 'none', display: 'flex', gap: '15px', margin: 0, padding: 0 }}>
-                <li><a href="#home" style={{ textDecoration: 'none', color: '#333' }}>Home</a></li>
-                <li><a href="#about" style={{ textDecoration: 'none', color: '#333' }}>About</a></li>
-                <li><a href="#contact" style={{ textDecoration: 'none', color: '#333' }}>Contact</a></li>
-            </ul>
-        </nav>
+        <AppBar position="static" elevation={0} sx={{ borderBottom: '1px solid', borderColor: 'divider' }}>
+            <Toolbar>
+                <Typography variant="h6" component="div" sx={{ flexGrow: 1, fontWeight: 'bold' }}>
+                    Mi App React
+                </Typography>
+                <Box sx={{ display: 'flex', gap: 1 }}>
+                    <Button color="inherit">Inicio</Button>
+                    <Button color="inherit">Acerca de</Button>
+                    <Button color="inherit">Contacto</Button>
+                </Box>
+            </Toolbar>
+        </AppBar>
     );
 };
 
-export default NavbarGus;
+export default NavbarGus;
