@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Typography, Button, Paper, Grid2 as Grid, Divider, Chip, Tooltip } from '@mui/material';
+import { Box, Typography, Button, Paper, Grid, Divider, Chip, Tooltip } from '@mui/material';
 import SpeedIcon from '@mui/icons-material/Speed';
 import AutorenewIcon from '@mui/icons-material/Autorenew';
 import UpdateIcon from '@mui/icons-material/Update';
@@ -15,7 +15,8 @@ const VirtualDomDemo = () => {
 
             <Grid container spacing={4}>
                 {/* Real DOM Side */}
-                <Grid size={{ xs: 12, md: 6 }}>
+                <Grid item xs={12} md={6}>
+
                     <Paper 
                         elevation={6} 
                         sx={{ 
@@ -48,7 +49,7 @@ const VirtualDomDemo = () => {
                 </Grid>
 
                 {/* Virtual DOM Side */}
-                <Grid size={{ xs: 12, md: 6 }}>
+                <Grid item xs={12} md={6}>
                     <Paper 
                         elevation={6} 
                         sx={{ 
